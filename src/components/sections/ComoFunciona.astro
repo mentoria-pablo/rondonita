@@ -1,0 +1,39 @@
+---
+import { ClipboardList, PencilLine, GraduationCap } from "lucide-react";
+import { site } from "@/data/schema";
+
+const icones = [ClipboardList, PencilLine, GraduationCap];
+---
+
+<section
+  id="como-funciona"
+  class="scroll-mt-4 bg-white px-5 py-16 sm:py-24"
+  aria-labelledby="como-funciona-titulo"
+>
+  <div class="mx-auto max-w-5xl">
+    <p class="text-sm font-bold tracking-widest text-ro-verde uppercase">Como funciona</p>
+    <h2
+      id="como-funciona-titulo"
+      class="mt-2 text-3xl font-extrabold text-ro-azul-escuro sm:text-4xl"
+    >
+      Três passos até o cursinho
+    </h2>
+    <ol class="mt-10 grid gap-5 sm:grid-cols-3">
+      {site.passos.map((passo, i) => {
+        const Icone = icones[i] ?? ClipboardList;
+        return (
+          <li data-reveal class="relative rounded-2xl border bg-ro-azul-claro/60 p-6">
+            <div class="flex items-center gap-3">
+              <span class="flex size-11 items-center justify-center rounded-full bg-ro-azul font-display text-lg font-extrabold text-white">
+                {i + 1}
+              </span>
+              <Icone className="size-6 text-ro-azul" aria-hidden="true" />
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-ro-azul-escuro">{passo.titulo}</h3>
+            <p class="mt-2 text-base text-slate-700">{passo.texto}</p>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

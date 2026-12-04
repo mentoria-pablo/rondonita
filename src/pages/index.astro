@@ -1,13 +1,33 @@
 ---
 import Base from "@/layouts/Base.astro";
+import Hero from "@/components/sections/Hero.astro";
+import ComoFunciona from "@/components/sections/ComoFunciona.astro";
+import Bolsas from "@/components/sections/Bolsas.astro";
+import QuemSomos from "@/components/sections/QuemSomos.astro";
+import Historias from "@/components/sections/Historias";
+import Faq from "@/components/sections/Faq";
+import Edital from "@/components/sections/Edital.astro";
+import Rodape from "@/components/sections/Rodape.astro";
 import { site } from "@/data/schema";
 ---
 
 <Base>
-  <main id="conteudo" class="min-h-dvh bg-ro-azul-escuro px-5 py-16 text-white">
-    <h1 class="text-4xl font-extrabold">{site.hero.titulo}</h1>
-    <p class="mt-4 text-xl">{site.hero.subtitulo}</p>
-    <p class="mt-8 text-blue-100">Site em construção.</p>
-    <p class="mt-8 text-sm text-blue-100">{site.ressalva}</p>
+  <Hero />
+  <main id="conteudo">
+    <ComoFunciona />
+    <Bolsas />
+    <QuemSomos />
+    <Historias
+      client:visible
+      texto={site.historias.texto}
+      reels={site.historias.reels}
+      instagram={site.links.instagram}
+      instagramUsuario={site.links.instagramUsuario}
+    />
+    <div data-reveal>
+      <Faq client:visible perguntas={site.faq} />
+    </div>
+    <Edital />
   </main>
+  <Rodape />
 </Base>

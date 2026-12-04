@@ -1,0 +1,117 @@
+---
+import { Laptop, MapPin, School } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { site } from "@/data/schema";
+import { withBase } from "@/lib/utils";
+
+const { bolsas, prova } = site;
+const total = bolsas.porSerie.reduce(
+  (acc, s) => ({ online: acc.online + s.online, presencial: acc.presencial + s.presencial }),
+  { online: 0, presencial: 0 },
+);
+---
+
+<section id="bolsas" class="bg-ro-azul-claro px-5 py-16 sm:py-24" aria-labelledby="bolsas-titulo">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-sm font-bold tracking-widest text-ro-verde uppercase">As bolsas</p>
+    <h2 id="bolsas-titulo" class="mt-2 text-3xl font-extrabold text-ro-azul-escuro sm:text-4xl">
+      Cursinho de ponta, pago pela bolsa
+    </h2>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <Card data-reveal className="gap-3 border-0 shadow-cartao">
+        <CardHeader>
+          <Laptop className="size-8 text-ro-azul" aria-hidden="true" />
+          <CardTitle className="mt-2 font-display text-ro-azul-escuro">
+            <span class="block text-5xl font-extrabold">{bolsas.online.quantidade}</span>
+            <span class="mt-1 block text-xl font-bold">{bolsas.online.titulo}</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p class="text-base text-slate-700">{bolsas.online.texto}</p>
+        </CardContent>
+      </Card>
+      <Card data-reveal className="gap-3 border-0 bg-ro-verde text-white shadow-cartao">
+        <CardHeader>
+          <MapPin className="size-8 text-ro-amarelo" aria-hidden="true" />
+          <CardTitle className="mt-2 font-display">
+            <span class="block text-5xl font-extrabold">{bolsas.presencial.quantidade}</span>
+            <span class="mt-1 block text-xl font-bold">{bolsas.presencial.titulo}</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p class="text-base text-white">{bolsas.presencial.texto}</p>
+        </CardContent>
+      </Card>
+    </div>
+
+    <div data-reveal class="mt-10 overflow-hidden rounded-2xl bg-white shadow-cartao">
+      <table class="w-full text-left text-base">
+        <caption class="px-5 pt-5 pb-2 text-left font-display text-lg font-bold text-ro-azul-escuro">
+          Bolsas por série
+          <span class="block text-sm font-normal text-slate-600">{bolsas.notaSerie}</span>
+        </caption>
+        <thead class="bg-ro-azul text-white">
+          <tr>
+            <th scope="col" class="px-5 py-3 font-semibold">
+              Série
+            </th>
+            <th scope="col" class="px-3 py-3 text-center font-semibold">
+              Online
+            </th>
+            <th scope="col" class="px-5 py-3 text-center font-semibold">
+              Presencial
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {bolsas.porSerie.map((s) => (
+            <tr class="border-b last:border-b-0">
+              <th scope="row" class="px-5 py-3 font-semibold text-ro-azul-escuro">
+                {s.serie}
+              </th>
+              <td class="px-3 py-3 text-center">{s.online}</td>
+              <td class="px-5 py-3 text-center">{s.presencial > 0 ? s.presencial : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot class="bg-ro-azul-claro font-bold text-ro-azul-escuro">
+          <tr>
+            <th scope="row" class="px-5 py-3">
+              Total
+            </th>
+            <td class="px-3 py-3 text-center">{total.online}</td>
+            <td class="px-5 py-3 text-center">{total.presencial}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div data-reveal class="mt-10">
+      <h3 class="flex items-center gap-2 text-xl font-bold text-ro-azul-escuro">
+        <School className="size-6 text-ro-azul" aria-hidden="true" />
+        Escolas parceiras
+      </h3>
+      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {bolsas.escolas.map((e) => (
+          <li class="flex min-h-16 items-center justify-center rounded-xl border-2 border-ro-azul/15 bg-white px-4 py-3 text-center font-display text-lg font-bold text-ro-azul-escuro">
+            {e.logo ? (
+              <img src={withBase(e.logo)} alt={e.nome} class="max-h-10 w-auto" loading="lazy" />
+            ) : (
+              e.nome
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p
+      data-reveal
+      class="mt-8 rounded-xl border-l-4 border-ro-amarelo bg-white p-4 text-base text-slate-700"
+    >
+      <strong class="text-ro-azul-escuro">A prova:</strong> gratuita e presencial no {prova.local},{" "}
+      {prova.horario}. São {prova.questoes}, com prova diferente para cada série. Não há desconto
+      por erro.
+    </p>
+  </div>
+</section>

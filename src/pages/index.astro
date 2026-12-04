@@ -1,0 +1,13 @@
+---
+import Base from "@/layouts/Base.astro";
+import { site } from "@/data/schema";
+---
+
+<Base>
+  <main id="conteudo" class="min-h-dvh bg-ro-azul-escuro px-5 py-16 text-white">
+    <h1 class="text-4xl font-extrabold">{site.hero.titulo}</h1>
+    <p class="mt-4 text-xl">{site.hero.subtitulo}</p>
+    <p class="mt-8 text-blue-100">Site em construção.</p>
+    <p class="mt-8 text-sm text-blue-100">{site.ressalva}</p>
+  </main>
+</Base>

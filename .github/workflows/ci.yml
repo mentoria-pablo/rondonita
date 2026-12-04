@@ -1,0 +1,65 @@
+# Checagens de qualidade em todo PR. Não publica nada (isso é o deploy.yml).
+# O job "ci" é o check exigido pela proteção da main.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write # comentar o resultado do Lighthouse no PR
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Formatação (Prettier)
+        run: npm run format:check
+
+      - name: Tipos (astro check + tsc)
+        run: npm run check
+
+      - name: Build
+        run: npm run build # base "/" para o Lighthouse servir o dist/ direto
+
+      - name: Lighthouse CI (mobile, meta >= 95)
+        id: lhci
+        run: npx lhci autorun
+
+      - name: Resumo do Lighthouse
+        if: always() && steps.lhci.outcome != 'skipped'
+        run: node scripts/lighthouse-resumo.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comentar o Lighthouse no PR
+        if: always() && github.event_name == 'pull_request' && steps.lhci.outcome != 'skipped' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { execSync } = require('node:child_process');
+            const corpo = execSync('node scripts/lighthouse-resumo.mjs').toString();
+            const marca = '<!-- lighthouse-ci -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const antigo = comentarios.find((c) => c.body?.includes(marca));
+            const body = `${marca}\n${corpo}`;
+            if (antigo) await github.rest.issues.updateComment({ owner, repo, comment_id: antigo.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

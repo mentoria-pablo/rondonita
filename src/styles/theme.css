@@ -1,0 +1,119 @@
+/*
+ * Design tokens do RondonITA.
+ * Cores da bandeira de Rondônia: azul (céu), amarelo (riquezas), verde (terra/estrada) e a estrela branca.
+ * Para criar outro site com o mesmo molde, troque só este arquivo (e o site.json).
+ * Contraste AA conferido: texto azul-escuro sobre branco/amarelo, branco sobre azul/verde.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Paleta da bandeira */
+  --ro-azul: #0b4aa2;
+  --ro-azul-escuro: #06275a;
+  --ro-azul-claro: #e9f1fc;
+  --ro-amarelo: #ffd21f;
+  --ro-amarelo-escuro: #e6b800;
+  --ro-verde: #007236;
+  --ro-verde-escuro: #00602c;
+  --ro-verde-claro: #e6f5ec;
+  --ro-branco: #ffffff;
+  --ro-tinta: #0d1b2e;
+
+  /* Papéis semânticos (nomes usados pelo shadcn/ui) */
+  --background: var(--ro-branco);
+  --foreground: var(--ro-tinta);
+  --card: var(--ro-branco);
+  --card-foreground: var(--ro-tinta);
+  --primary: var(--ro-azul);
+  --primary-foreground: var(--ro-branco);
+  --secondary: var(--ro-azul-claro);
+  --secondary-foreground: var(--ro-azul-escuro);
+  --accent: var(--ro-amarelo);
+  --accent-foreground: var(--ro-azul-escuro);
+  --muted: #f3f5f8;
+  --muted-foreground: #4a5568;
+  --destructive: #b42318;
+  --border: #d9e1ec;
+  --input: #d9e1ec;
+  --ring: var(--ro-azul);
+
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-ro-azul: var(--ro-azul);
+  --color-ro-azul-escuro: var(--ro-azul-escuro);
+  --color-ro-azul-claro: var(--ro-azul-claro);
+  --color-ro-amarelo: var(--ro-amarelo);
+  --color-ro-amarelo-escuro: var(--ro-amarelo-escuro);
+  --color-ro-verde: var(--ro-verde);
+  --color-ro-verde-escuro: var(--ro-verde-escuro);
+  --color-ro-verde-claro: var(--ro-verde-claro);
+  --color-ro-tinta: var(--ro-tinta);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-cartao: 0 1px 2px rgb(6 39 90 / 0.06), 0 8px 24px -8px rgb(6 39 90 / 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-ro-azul;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

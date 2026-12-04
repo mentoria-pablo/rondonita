@@ -1,0 +1,86 @@
+---
+import "@/styles/theme.css";
+import { site } from "@/data/schema";
+
+const { meta } = site;
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const og = new URL(meta.ogImagem, canonical).href;
+const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "RondonITA",
+  url: canonical,
+  description: meta.descricao,
+  email: site.links.email,
+  sameAs: [site.links.instagram],
+};
+---
+
+<!doctype html>
+<html lang={meta.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.titulo}</title>
+    <meta name="description" content={meta.descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#06275a" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="RondonITA" />
+    <meta property="og:title" content={meta.titulo} />
+    <meta property="og:description" content={meta.descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:secure_url" content={og} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.ogAlt} />
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.titulo} />
+    <meta name="twitter:description" content={meta.descricao} />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={meta.ogAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-ro-amarelo px-4 py-3 font-semibold text-ro-azul-escuro focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+    <script>
+      // Entradas suaves com Motion. O conteúdo já nasce visível no HTML (sem JS, nada some);
+      // só animamos quando o usuário não pediu para reduzir movimento.
+      import { animate, inView } from "motion";
+
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduzir) {
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) return; // já está na tela: não esconde nada
+          el.style.opacity = "0";
+          inView(
+            el,
+            () => {
+              animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: "easeOut" });
+            },
+            { amount: 0.15 },
+          );
+        });
+      }
+    </script>
+  </body>
+</html>

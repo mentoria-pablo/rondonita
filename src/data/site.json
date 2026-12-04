@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "titulo": "RondonITA | De Rondônia para o ITA",
+    "descricao": "Iteanos de Rondônia abrindo caminho pra próxima geração. Prova de bolsas gratuita em Porto Velho com acesso a cursinhos preparatórios de ponta para o ITA.",
+    "idioma": "pt-BR",
+    "ogImagem": "og.png",
+    "ogAlt": "RondonITA: De Rondônia para o ITA. Iteanos de Rondônia abrindo caminho pra próxima geração."
+  },
+  "links": {
+    "listaDeInteresse": "https://tally.so/r/X5WAWL",
+    "inscricao": null,
+    "instagram": "https://www.instagram.com/rondon_ita/",
+    "instagramUsuario": "@rondon_ita",
+    "email": "rondonita069@gmail.com"
+  },
+  "edital": {
+    "url": null,
+    "rotuloPublicado": "Baixar o edital (PDF)",
+    "rotuloEmBreve": "Edital em breve"
+  },
+  "hero": {
+    "titulo": "De Rondônia para o ITA",
+    "subtitulo": "Iteanos de Rondônia abrindo caminho pra próxima geração",
+    "texto": "Uma prova de bolsas gratuita em Porto Velho que dá acesso a cursinhos preparatórios de ponta para o ITA.",
+    "cta": "Quero participar",
+    "aviso": "A lista de interesse não é a inscrição: ela serve para você receber os avisos oficiais."
+  },
+  "passos": [
+    {
+      "titulo": "Entre na lista e se inscreva",
+      "texto": "Entre na lista de interesse para receber os avisos. Quando o edital sair, faça a inscrição oficial."
+    },
+    {
+      "titulo": "Faça a prova gratuita em Porto Velho",
+      "texto": "Prova presencial com 45 questões de matemática, física e química, diferente para cada série."
+    },
+    {
+      "titulo": "Ganhe a bolsa num cursinho de ponta",
+      "texto": "Os melhores colocados ganham bolsa em escolas que preparam para o ITA."
+    }
+  ],
+  "bolsas": {
+    "online": {
+      "quantidade": "até 20",
+      "titulo": "bolsas online integrais",
+      "texto": "100% do curso em 2027, mais o material digital."
+    },
+    "presencial": {
+      "quantidade": "3",
+      "titulo": "oportunidades presenciais",
+      "texto": "Desconto de até 100%, definido pela escola, em São José dos Campos (SP) ou Fortaleza (CE)."
+    },
+    "porSerie": [
+      { "serie": "1º ano", "online": 6, "presencial": 0 },
+      { "serie": "2º ano", "online": 6, "presencial": 0 },
+      { "serie": "3º ano", "online": 8, "presencial": 3 }
+    ],
+    "notaSerie": "Série cursada em 2026.",
+    "escolas": [
+      { "nome": "Ari de Sá", "logo": null },
+      { "nome": "Farias Brito", "logo": null },
+      { "nome": "Poliedro", "logo": null }
+    ]
+  },
+  "prova": {
+    "local": "Colégio dos Bombeiros, Porto Velho (RO)",
+    "horario": "das 14h às 18h",
+    "questoes": "45 questões objetivas: 15 de matemática, 15 de física e 15 de química",
+    "data": null
+  },
+  "fundadores": [
+    {
+      "nome": "Pablo Carvalho",
+      "turma": "Engenharia de Computação, ITA, turma 2027",
+      "linha": "Nascido em Porto Velho. Cuida do Instagram, da comunicação e da tecnologia.",
+      "foto": null
+    },
+    {
+      "nome": "Alex Pereira",
+      "turma": "Engenharia de Computação, ITA, turma 2004",
+      "linha": "Presidente da AEITA, a associação de ex-alunos do ITA.",
+      "foto": null
+    },
+    {
+      "nome": "Major-Brigadeiro Eliezer",
+      "turma": "Engenharia Aeronáutica, ITA, turma 1987",
+      "linha": "Três estrelas, o posto mais alto que um engenheiro do ITA pode alcançar. Ajudou a criar o grupo do zero.",
+      "foto": null
+    }
+  ],
+  "quemSomosTexto": "O RondonITA nasceu num jantar em outubro de 2026. Três iteanos tocam o projeto, e outros iteanos de Rondônia participam do grupo e contam suas histórias no Instagram.",
+  "ressalva": "O RondonITA é uma iniciativa dos seus organizadores. Não é uma realização do ITA nem tem chancela institucional do ITA.",
+  "historias": {
+    "texto": "Iteanos de Rondônia contam como saíram daqui e chegaram ao ITA.",
+    "reels": []
+  },
+  "faq": [
+    {
+      "pergunta": "Moro fora de Rondônia. Posso participar?",
+      "resposta": "Sim, desde que você tenha nascido em Rondônia. Pode morar em qualquer lugar."
+    },
+    {
+      "pergunta": "Quem pode participar?",
+      "resposta": "Quem nasceu em Rondônia e está matriculado no 1º, 2º ou 3º ano do Ensino Médio em 2026, de escola pública ou particular."
+    },
+    {
+      "pergunta": "Tem limite de renda?",
+      "resposta": "Não. Não há limite de renda."
+    },
+    {
+      "pergunta": "Quanto custa?",
+      "resposta": "Nada. A prova é gratuita."
+    },
+    {
+      "pergunta": "Já terminei o Ensino Médio. Posso participar?",
+      "resposta": "Não. A prova é só para quem está no 1º, 2º ou 3º ano do Ensino Médio em 2026."
+    },
+    {
+      "pergunta": "Como é a prova?",
+      "resposta": "Presencial, em Porto Velho (Colégio dos Bombeiros), das 14h às 18h. São 45 questões objetivas: 15 de matemática, 15 de física e 15 de química, com uma prova diferente para cada série. Não há desconto por erro."
+    },
+    {
+      "pergunta": "Quem paga a viagem até a prova?",
+      "resposta": "O candidato. A prova é presencial em Porto Velho, e o deslocamento fica por conta de cada um."
+    },
+    {
+      "pergunta": "A lista de interesse é a inscrição?",
+      "resposta": "Não. A lista só serve para você receber os avisos. A inscrição oficial abre quando o edital for publicado, e entrar na lista não garante vaga nem bolsa."
+    },
+    {
+      "pergunta": "Quando é a prova?",
+      "resposta": "As datas saem no edital oficial. Entre na lista de interesse para ser avisado assim que ele for publicado."
+    }
+  ]
+}

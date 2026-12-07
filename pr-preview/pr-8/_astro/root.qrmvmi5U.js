@@ -1,1 +1,0 @@
-import{D as e,St as t}from"./measure-viewport-box.kInUFaUS.js";var n=`data-framer-appear-id`;function r(e){return e.props[n]}var i=t(queueMicrotask,!1).schedule,a={};function o(t){return e(t)?t.get():t}var s={current:void 0};export{r as a,i,o as n,n as o,a as r,s as t};

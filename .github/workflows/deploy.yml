@@ -5,7 +5,9 @@
 # Os dois escrevem na gh-pages sem se apagar:
 #  - o deploy da main usa clean-exclude: pr-preview/ (não toca nos previews);
 #  - o preview só escreve dentro de pr-preview/pr-<N>/;
-#  - o grupo de concorrência único "gh-pages" enfileira as publicações (nunca duas ao mesmo tempo).
+#  - concorrência no nível do job (eventos pulados, como PRs do Dependabot, não entram na fila):
+#    a main tem um grupo próprio (o deploy mais novo da main vence) e cada PR tem o seu;
+#    se a main e um preview publicarem juntos, o push na gh-pages é refeito (attempt-limit).
 name: Deploy GitHub Pages
 
 on:
@@ -19,10 +21,6 @@ permissions:
   contents: write # escrever na branch gh-pages
   pull-requests: write # comentar o link do preview no PR
 
-concurrency:
-  group: gh-pages
-  cancel-in-progress: false
-
 env:
   SITE_URL: https://${{ github.repository_owner }}.github.io
 
@@ -34,6 +32,9 @@ jobs:
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 
@@ -71,6 +72,7 @@ jobs:
           branch: gh-pages
           folder: dist
           clean-exclude: pr-preview/
+          attempt-limit: 10
 
       - name: Deploy/remoção do preview do PR
         if: github.event_name == 'pull_request'

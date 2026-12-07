@@ -1,0 +1,1 @@
+import{A as e}from"./measure-viewport-box.kInUFaUS.js";var t=(t,n,r,i={},a,o)=>s=>{let c={},l=e(c,t,n,r,i,a,!1,o)(s);return c.animation?.start(),l};export{t};

@@ -2,11 +2,11 @@
 # Configura o repositório no GitHub: visibilidade pública, merge só com histórico linear,
 # GitHub Pages servido pela branch gh-pages e proteção da main.
 # Rode no SEU terminal (precisa do gh logado como dono do repo: `gh auth login`).
-#   bash scripts/protect-main.sh            # usa pablocarvalho0/rondonita
+#   bash scripts/protect-main.sh            # usa mentoria-pablo/rondonita
 #   REPO=dono/repo bash scripts/protect-main.sh
 set -euo pipefail
 
-REPO="${REPO:-pablocarvalho0/rondonita}"
+REPO="${REPO:-mentoria-pablo/rondonita}"
 echo "Repositório: $REPO"
 
 echo "1/4 Visibilidade pública (Pages grátis exige repo público)"

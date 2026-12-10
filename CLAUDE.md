@@ -1,5 +1,7 @@
 # RondonITA: regras do projeto
 
+Siga as regras gerais de https://github.com/pablocarvalho0/padroes (CLAUDE-base.md, NOVO-PROJETO.md e decisoes/). Em conflito, este arquivo vence.
+
 Site de uma página do RondonITA: iteanos de Rondônia levando mais estudantes rondonienses ao ITA,
 com uma prova de bolsas gratuita em Porto Velho.
 
@@ -41,7 +43,7 @@ com uma prova de bolsas gratuita em Porto Velho.
 
 ## Repositório e fluxo (seção 9)
 
-- Repo público (exigência do Pages grátis), na conta pessoal do Pablo, fora da org kithara-tech.
+- Repo público (exigência do Pages grátis), na org `mentoria-pablo` (tudo de educação) desde 10/12/2026; o endereço antigo redireciona.
 - Padrão do kithara-tech.github.io: deploy na gh-pages + preview de PR com rossjrw/pr-preview-action.
 - `main` protegida: tudo por branch + PR, check `ci` passando, branch atualizado, histórico linear.
 - Antes de abrir PR: `npm run lint && npm run format:check && npm run check && npm run build`.

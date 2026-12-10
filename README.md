@@ -3,7 +3,7 @@
 Site do **RondonITA**: iteanos de Rondônia abrindo caminho pra próxima geração.
 Uma página só, mobile first, com o objetivo de levar o estudante para a lista de interesse.
 
-- Site: https://pablocarvalho0.github.io/rondonita/
+- Site: https://mentoria-pablo.github.io/rondonita/
 - Briefing: Google Drive, pasta "planejamento", `RondonITA-contexto-site.md`
   (cópia de referência em [`docs/briefing.md`](docs/briefing.md))
 - Regras do projeto: [`CLAUDE.md`](CLAUDE.md)
@@ -61,7 +61,7 @@ Cores, fontes e raios ficam em `src/styles/theme.css` (cores da bandeira de Rond
 2. O workflow **CI** roda lint, formatação, tipos, build e Lighthouse (meta ≥ 95 no mobile) e
    comenta as notas no PR.
 3. O workflow **Deploy GitHub Pages** publica um preview em
-   `https://pablocarvalho0.github.io/rondonita/pr-preview/pr-N/` e comenta o link no PR.
+   `https://mentoria-pablo.github.io/rondonita/pr-preview/pr-N/` e comenta o link no PR.
    O preview é apagado quando o PR fecha.
 4. Com o CI verde, faça o merge (squash ou rebase). O push na `main` publica o site.
 

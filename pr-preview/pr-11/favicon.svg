@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>RondonITA</title>
-  <!-- Marca estilizada nas cores da bandeira de Rondônia (não é a reprodução oficial da bandeira) -->
-  <rect width="64" height="64" rx="14" fill="#0b4aa2"/>
-  <path d="M0 44 L64 34 L64 50 Q64 64 50 64 L14 64 Q0 64 0 50 Z" fill="#007236"/>
-  <path d="M0 56 L64 46 L64 50 Q64 64 50 64 L14 64 Q0 64 0 50 Z" fill="#ffd21f"/>
-  <path fill="#fff" d="M32 7l5.3 14.6H52.7L40.2 30.6 45 45.6 32 36.4 19 45.6l4.8-15L11.3 21.6h15.4z"/>
-</svg>
